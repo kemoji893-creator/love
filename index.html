@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لكِ ❤️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #160211, #0f172a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* تأثير تساقط الورد والقلوب */
+        .falling {
+            position: absolute;
+            top: -10%;
+            font-size: 1.5rem;
+            pointer-events: none;
+            user-select: none;
+            animation: floatDown 6s linear infinite;
+            z-index: 1;
+        }
+        @keyframes floatDown {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { top: 110%; transform: translateX(60px) rotate(360deg); opacity: 0; }
+        }
+
+        /* الصفحة الأولى: صفحة الترحيب والدخول */
+        #welcome-page {
+            text-align: center;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        /* الصفحة الثانية: كارت الحب (مخفي في البداية) */
+        #love-page {
+            display: none; /* مخفي */
+            z-index: 10;
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        /* تصميم الكارت الفخم */
+        .love-card {
+            background: #1e293b; 
+            border: 2px solid #f43f5e; 
+            padding: 40px 25px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .main-heart {
+            font-size: 4rem;
+            animation: beat 1.2s infinite ease-in-out;
+            display: inline-block;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 { color: #ffffff; font-size: 2.2rem; font-weight: 900; margin: 15px 0; }
+        h1 span { color: #f43f5e; }
+        p { color: #e2e8f0; font-size: 1.1rem; line-height: 1.7; margin-bottom: 25px; }
+
+        /* الأزرار الفخمة */
+        .btn {
+            background: linear-gradient(90deg, #f43f5e, #be123c);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(244, 63, 94, 0.4);
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); }
+
+        .welcome-title {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(244, 63, 94, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="loveMusic" src="Alec_Benjamin_-_If_We_Have_Each_Other_(mp3.pm).mp3" loop></audio>
+
+    <div class="falling" style="left: 10%; animation-duration: 5s;">🌹</div>
+    <div class="falling" style="left: 30%; animation-duration: 7s;">🦢</div>
+    <div class="falling" style="left: 50%; animation-duration: 6s;">💖</div>
+    <div class="falling" style="left: 75%; animation-duration: 8s;">🤍</div>
+    <div class="falling" style="left: 90%; animation-duration: 5s;">💗</div>
+
+    <div id="welcome-page">
+        <div class="welcome-title">جهزي نفسك.. في مفاجأة مستنياكِ هنا ✨</div>
+        <button class="btn" onclick="startEverything()">اضغطي لفتح المفاجأة  🎵</button>
+    </div>
+
+    <div id="love-page">
+        <div class="love-card">
+            <div class="main-heart">❤️</div>
+            <h1>Ahmed <span>❤️</span> Maryam</h1>
+            <p>
+                حكايتنا هي أجمل حاجة حصلتلي في دنيتي، وكل ثانية بتمر وإحنا سوا هي عمر كامل من السعادة. ربنا يخليكِ ليا يا كل حياتي وبوعدك أفضل دايماً جنبك وسندك لأخر يوم في عمري! 💖💍
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function startEverything() {
+            var welcomePage = document.getElementById("welcome-page");
+            var lovePage = document.getElementById("love-page");
+            var music = document.getElementById("loveMusic");
+
+            // 1. تشغيل الأغنية فوراً
+            music.play().catch(function(error) {
+                console.log("حدث خطأ في تشغيل الصوت:", error);
+            });
+
+            // 2. إخفاء الصفحة الأولى بحركة سلسة
+            welcomePage.style.opacity = "0";
+            
+            setTimeout(function() {
+                welcomePage.style.display = "none"; // مسح الصفحة الأولى تماماً
+                
+                // 3. إظهار صفحة الحب والكارت
+                lovePage.style.display = "block";
+                setTimeout(function() {
+                    lovePage.style.opacity = "1"; // تأثير الدخول الناعم
+                }, 50);
+                
+            }, 500); // الانتظار نصف ثانية لينتهي تأثير الاختفاء
+        }
+    </script>
+
+</body>
+</html>
